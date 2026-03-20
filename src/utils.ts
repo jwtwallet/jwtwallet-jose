@@ -3,7 +3,9 @@ import canonicalize from 'canonicalize';
 
 /**
  * Compute account ID from public key
- * accountId = base64url(sha256(canonical(accountPublicKey))).slice(0, 20)
+ * accountId = base64url(sha256(canonical(accountPublicKey))).slice(0, 20).toLowerCase()
+ * 
+ * Note: lowercase because URL hostnames are case-insensitive
  */
 export async function computeAccountId(accountPublicKey: jose.JWK): Promise<string> {
   const canonical = canonicalize(accountPublicKey)!;
@@ -11,7 +13,7 @@ export async function computeAccountId(accountPublicKey: jose.JWK): Promise<stri
     'SHA-256',
     new TextEncoder().encode(canonical)
   );
-  return jose.base64url.encode(new Uint8Array(hash)).slice(0, 20);
+  return jose.base64url.encode(new Uint8Array(hash)).slice(0, 20).toLowerCase();
 }
 
 /**
