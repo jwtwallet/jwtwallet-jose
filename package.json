@@ -1,5 +1,5 @@
 {
-  "name": "jwtwallet",
+  "name": "jwtwallet-jose",
   "version": "0.1.0",
   "description": "JWTWallet Protocol client - Trustless JWKS verification",
   "author": {
@@ -43,6 +43,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/jwtwallet/jwtwallet-js"
+    "url": "https://github.com/jwtwallet/jwtwallet-jose"
   }
 }

@@ -1,25 +1,21 @@
-# jwtwallet
+# jwtwallet-jose
 
-JWTWallet Protocol client for JavaScript/TypeScript.
-
-Trustless JWKS verification - verify that your JWKS hasn't been tampered with, even if you don't trust the hosting platform.
+JWTWallet Protocol extension for [jose](https://github.com/panva/jose).
 
 ## Installation
 
 ```bash
-npm install jwtwallet
+npm install jwtwallet-jose jose
 ```
 
 ## Usage
 
 ```typescript
 import * as jose from 'jose';
-import { createJwtWallet } from 'jwtwallet';
+import { createJwtWallet } from 'jwtwallet-jose';
 
-// Create a JWTWallet-aware key set
 const JWKS = createJwtWallet('https://abc123.jwtwallet.com');
 
-// Use with jose (drop-in compatible)
 const { payload } = await jose.jwtVerify(token, JWKS, {
   issuer: 'https://abc123.jwtwallet.com',
   audience: 'my-app'
@@ -28,18 +24,18 @@ const { payload } = await jose.jwtVerify(token, JWKS, {
 
 ## What it does
 
-1. Fetches JWKS from `{issuer}/.well-known/jwks.json`
-2. If `jwtwallet` extension is present:
-   - Verifies account ID in URL matches the embedded public key
-   - Verifies signature over the keys
-   - Checks revocation list
-3. Returns keys for JWT verification
+Drop-in replacement for `jose.createRemoteJWKSet()` with additional trust verification:
 
-If any trust verification fails, throws an error.
+1. Fetches JWKS from `{issuer}/.well-known/jwks.json`
+2. If `jwtwallet` extension present:
+   - Verifies URL account ID matches embedded public key hash
+   - Verifies JWKS signature
+   - Checks key revocation list
+3. Returns key set compatible with `jose.jwtVerify()`
 
 ## Protocol
 
-See [JWTWallet Protocol Specification](https://github.com/jwtwallet/protocol) for details.
+See [JWTWallet Protocol Specification](https://github.com/jwtwallet/protocol).
 
 ## License
 
