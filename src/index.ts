@@ -1,4 +1,5 @@
 import * as jose from 'jose';
+import canonicalize from 'canonicalize';
 
 // ============ TYPES ============
 
@@ -252,7 +253,7 @@ async function verifyTrust(jwks: JWTWalletJWKS, issuer: string): Promise<boolean
 }
 
 async function computeAccountId(accountPublicKey: jose.JWK): Promise<string> {
-  const canonical = canonicalize(accountPublicKey);
+  const canonical = canonicalize(accountPublicKey)!;
   const hash = await crypto.subtle.digest(
     'SHA-256',
     new TextEncoder().encode(canonical)
@@ -270,23 +271,7 @@ function buildSignedPayload(
   accountPublicKey: jose.JWK,
   issuer: string
 ): string {
-  return canonicalize(keys) + canonicalize(accountPublicKey) + issuer;
-}
-
-function canonicalize(obj: unknown): string {
-  if (obj === null || typeof obj !== 'object') {
-    return JSON.stringify(obj);
-  }
-
-  if (Array.isArray(obj)) {
-    return '[' + obj.map(canonicalize).join(',') + ']';
-  }
-
-  const keys = Object.keys(obj).sort();
-  const pairs = keys.map(
-    (k) => `${JSON.stringify(k)}:${canonicalize((obj as Record<string, unknown>)[k])}`
-  );
-  return '{' + pairs.join(',') + '}';
+  return canonicalize(keys)! + canonicalize(accountPublicKey)! + issuer;
 }
 
 // ============ MAIN EXPORT ============

@@ -33,6 +33,7 @@
     "trustless"
   ],
   "dependencies": {
+    "canonicalize": "^2.1.0",
     "jose": "^6.1.0"
   },
   "devDependencies": {
