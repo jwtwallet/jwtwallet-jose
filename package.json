@@ -1,0 +1,48 @@
+{
+  "name": "jwtwallet",
+  "version": "0.1.0",
+  "description": "JWTWallet Protocol client - Trustless JWKS verification",
+  "author": {
+    "name": "Mehmet Emin Kartal",
+    "email": "mehmet@appac.ltd"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "jwt",
+    "jwks",
+    "jwtwallet",
+    "jose",
+    "authentication",
+    "trustless"
+  ],
+  "dependencies": {
+    "jose": "^6.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jwtwallet/jwtwallet-js"
+  }
+}
