@@ -32,19 +32,19 @@ class RemoteJWTWalletSet {
     const issuerUrl = typeof issuer === 'string' ? new URL(issuer) : issuer;
     this.#issuer = issuerUrl.origin;
     this.#url = new URL('/.well-known/jwks.json', issuerUrl);
-    
+
     this.#timeoutDuration = options?.timeoutDuration ?? 5000;
     this.#cooldownDuration = options?.cooldownDuration ?? 30000;
     this.#cacheMaxAge = options?.cacheMaxAge ?? 600000;
-    
+
     this.#headers = new Headers(options?.headers);
     if (!this.#headers.has('accept')) {
       this.#headers.set('accept', 'application/json');
       this.#headers.append('accept', 'application/jwk-set+json');
     }
-    
+
     this.#customFetch = options?.[customFetch];
-    
+
     if (options?.[jwksCache] !== undefined) {
       this.#cache = options[jwksCache];
       if (isFreshCache(this.#cache, this.#cacheMaxAge)) {
@@ -77,7 +77,7 @@ class RemoteJWTWalletSet {
 
   async reload(): Promise<void> {
     const fetchImpl = this.#customFetch ?? fetch;
-    
+
     this.#pendingFetch ??= (async () => {
       const response = await fetchImpl(this.#url.href, {
         method: 'GET',
@@ -87,11 +87,11 @@ class RemoteJWTWalletSet {
       });
 
       if (response.status !== 200) {
-        throw new JWTWalletError(`Expected 200 OK, got ${response.status}`);
+        throw new JWTWalletError(`Expected 200 OK, got ${String(response.status)}`);
       }
 
-      const json: JWTWalletJWKS = await response.json();
-      
+      const json = (await response.json()) as JWTWalletJWKS;
+
       // Verify JWTWallet trust chain if extension present
       if (json.jwtwallet) {
         const trusted = await verifyTrust(json, this.#issuer);
@@ -103,14 +103,14 @@ class RemoteJWTWalletSet {
       this.#jwks = json;
       this.#local = jose.createLocalJWKSet(json);
       this.#jwksTimestamp = Date.now();
-      
+
       if (this.#cache) {
         this.#cache.uat = Date.now();
         this.#cache.jwks = json;
       }
-      
+
       this.#pendingFetch = undefined;
-    })().catch((err) => {
+    })().catch((err: unknown) => {
       this.#pendingFetch = undefined;
       throw err;
     });
@@ -133,11 +133,17 @@ class RemoteJWTWalletSet {
     }
 
     try {
-      return await this.#local!(protectedHeader, token) as jose.CryptoKey | jose.KeyObject;
+      if (!this.#local) {
+        throw new JWTWalletError('JWKS not loaded');
+      }
+      return (await this.#local(protectedHeader, token)) as jose.CryptoKey | jose.KeyObject;
     } catch (err) {
       if (err instanceof jose.errors.JWKSNoMatchingKey && !this.coolingDown()) {
         await this.reload();
-        return await this.#local!(protectedHeader, token) as jose.CryptoKey | jose.KeyObject;
+        if (!this.#local) {
+          throw new JWTWalletError('JWKS not loaded after reload');
+        }
+        return (await this.#local(protectedHeader, token)) as jose.CryptoKey | jose.KeyObject;
       }
       throw err;
     }
@@ -151,16 +157,11 @@ class RemoteJWTWalletSet {
  * @param issuer - The issuer URL (e.g., 'https://abc123.jwtwallet.com')
  * @param options - Configuration options
  */
-export function createJwtWallet(
-  issuer: string | URL,
-  options?: JWTWalletOptions
-): JWTWalletKeySet {
+export function createJwtWallet(issuer: string | URL, options?: JWTWalletOptions): JWTWalletKeySet {
   const set = new RemoteJWTWalletSet(issuer, options);
 
-  const keySet = async (
-    protectedHeader: jose.JWSHeaderParameters,
-    token: jose.FlattenedJWSInput
-  ) => set.getKey(protectedHeader, token);
+  const keySet = async (protectedHeader: jose.JWSHeaderParameters, token: jose.FlattenedJWSInput) =>
+    set.getKey(protectedHeader, token);
 
   Object.defineProperties(keySet, {
     coolingDown: {

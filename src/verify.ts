@@ -4,7 +4,7 @@ import { computeAccountId, extractAccountIdFromIssuer, buildSignedPayload } from
 
 /**
  * Verify the JWTWallet trust chain
- * 
+ *
  * 1. Verify URL account ID matches public key hash
  * 2. Verify signature over (keys || accountPublicKey || issuer)
  */
@@ -24,12 +24,9 @@ export async function verifyTrust(jwks: JWTWalletJWKS, issuer: string): Promise<
 
   // 2. Verify signature over (keys || accountPublicKey || issuer)
   const payload = buildSignedPayload(jwks.keys, accountPublicKey, issuer);
-  
+
   try {
-    const publicKey = await jose.importJWK(
-      accountPublicKey,
-      (accountPublicKey.alg as string) || 'ES256'
-    );
+    const publicKey = await jose.importJWK(accountPublicKey, accountPublicKey.alg ?? 'ES256');
 
     const payloadBytes = new TextEncoder().encode(payload);
     const signatureBytes = jose.base64url.decode(signature);
