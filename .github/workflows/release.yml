@@ -12,7 +12,6 @@ jobs:
     name: Release
     runs-on: ubuntu-latest
     environment: release
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     permissions:
       contents: write
       issues: write
@@ -37,11 +36,9 @@ jobs:
         with:
           node-version-file: ".nvmrc"
           cache: "yarn"
-          registry-url: "https://registry.npmjs.org"
       - name: Install dependencies
         run: yarn install --immutable
       - name: Release
         env:
           GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: yarn release
