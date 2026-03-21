@@ -1,0 +1,10 @@
+# CODEOWNERS - Define code review ownership
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default: Developer team reviews all code
+* @jwtwallet/developers
+
+# DevOps team reviews CI/CD and dependency changes
+.github/ @jwtwallet/devops
+package.json @jwtwallet/devops
+yarn.lock @jwtwallet/devops
