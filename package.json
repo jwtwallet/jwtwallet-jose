@@ -66,5 +66,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/jwtwallet/jwtwallet-jose"
+  },
+  "funding": {
+    "type": "individual",
+    "url": "https://securityscorecards.dev/viewer/?uri=github.com/jwtwallet/jwtwallet-jose"
   }
 }
