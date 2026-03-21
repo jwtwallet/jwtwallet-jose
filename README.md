@@ -1,18 +1,18 @@
-# jwtwallet-jose
+# @jwtwallet/jose
 
 JWTWallet Protocol extension for [jose](https://github.com/panva/jose).
 
 ## Installation
 
 ```bash
-npm install jwtwallet-jose jose
+npm install @jwtwallet/jose jose
 ```
 
 ## Usage
 
 ```typescript
 import * as jose from 'jose';
-import { createJwtWallet } from 'jwtwallet-jose';
+import { createJwtWallet } from '@jwtwallet/jose';
 
 const JWKS = createJwtWallet('https://abc123.jwtwallet.com');
 
@@ -65,7 +65,7 @@ A key set function with additional properties:
 ## Custom Fetch
 
 ```typescript
-import { createJwtWallet, customFetch } from 'jwtwallet-jose';
+import { createJwtWallet, customFetch } from '@jwtwallet/jose';
 
 const JWKS = createJwtWallet('https://abc123.jwtwallet.com', {
   [customFetch]: (url, options) => {
@@ -78,7 +78,7 @@ const JWKS = createJwtWallet('https://abc123.jwtwallet.com', {
 ## Serverless Cache
 
 ```typescript
-import { createJwtWallet, jwksCache } from 'jwtwallet-jose';
+import { createJwtWallet, jwksCache } from '@jwtwallet/jose';
 
 // Load from KV store
 const cache = await kv.get('jwks-cache') || {};
