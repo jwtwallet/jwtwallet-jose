@@ -16,10 +16,9 @@ We take security vulnerabilities seriously. If you discover a security issue, pl
 
 **Please do NOT report security vulnerabilities through public GitHub issues.**
 
-Instead, report them via one of the following methods:
+Instead, please use **GitHub Private Vulnerability Reporting**:
 
-1. **Email:** security@jwtwallet.com
-2. **GitHub Private Vulnerability Reporting:** [Report a vulnerability](https://github.com/jwtwallet/jwtwallet-jose/security/advisories/new)
+👉 [Report a vulnerability](https://github.com/jwtwallet/jwtwallet-jose/security/advisories/new)
 
 ### What to Include
 
