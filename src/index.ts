@@ -16,18 +16,10 @@ export type {
 export { customFetch, jwksCache } from './types.js';
 
 // Errors
-export {
-  JWTWalletError,
-  JWTWalletTrustError,
-  JWTWalletRevokedError,
-} from './errors.js';
+export { JWTWalletError, JWTWalletTrustError, JWTWalletRevokedError } from './errors.js';
 
 // Utils (for testing)
-export {
-  computeAccountId,
-  extractAccountIdFromIssuer,
-  buildSignedPayload,
-} from './utils.js';
+export { computeAccountId, extractAccountIdFromIssuer, buildSignedPayload } from './utils.js';
 
 // Verify (for testing)
 export { verifyTrust } from './verify.js';
