@@ -1,5 +1,7 @@
 # @jwtwallet/jose
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/12231/badge)](https://www.bestpractices.dev/projects/12231)
+
 JWTWallet Protocol extension for [jose](https://github.com/panva/jose).
 
 ## Installation
