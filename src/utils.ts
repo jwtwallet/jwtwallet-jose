@@ -1,5 +1,8 @@
 import * as jose from 'jose';
-import canonicalize from 'canonicalize';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const canonicalize = require('canonicalize') as (input: unknown) => string | undefined;
 
 /**
  * Compute account ID from public key

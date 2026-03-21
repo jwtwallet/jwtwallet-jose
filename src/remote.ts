@@ -121,7 +121,7 @@ class RemoteJWTWalletSet {
   async getKey(
     protectedHeader: jose.JWSHeaderParameters,
     token: jose.FlattenedJWSInput
-  ): Promise<jose.CryptoKey | jose.KeyLike> {
+  ): Promise<jose.CryptoKey | jose.KeyObject> {
     if (!this.#local || !this.fresh()) {
       await this.reload();
     }
@@ -133,11 +133,11 @@ class RemoteJWTWalletSet {
     }
 
     try {
-      return await this.#local!(protectedHeader, token);
+      return await this.#local!(protectedHeader, token) as jose.CryptoKey | jose.KeyObject;
     } catch (err) {
       if (err instanceof jose.errors.JWKSNoMatchingKey && !this.coolingDown()) {
         await this.reload();
-        return this.#local!(protectedHeader, token);
+        return await this.#local!(protectedHeader, token) as jose.CryptoKey | jose.KeyObject;
       }
       throw err;
     }

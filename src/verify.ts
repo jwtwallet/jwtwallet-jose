@@ -37,8 +37,8 @@ export async function verifyTrust(jwks: JWTWalletJWKS, issuer: string): Promise<
     const valid = await crypto.subtle.verify(
       { name: 'ECDSA', hash: 'SHA-256' },
       publicKey as CryptoKey,
-      signatureBytes,
-      payloadBytes
+      new Uint8Array(signatureBytes),
+      new Uint8Array(payloadBytes)
     );
 
     return valid;

@@ -55,7 +55,7 @@ export type JWKSCacheInput = ExportedJWKSCache | Record<string, never>;
 // ============ Key Set Type ============
 
 export interface JWTWalletKeySet {
-  (protectedHeader: jose.JWSHeaderParameters, token: jose.FlattenedJWSInput): Promise<jose.CryptoKey | jose.KeyLike>;
+  (protectedHeader: jose.JWSHeaderParameters, token: jose.FlattenedJWSInput): Promise<jose.CryptoKey | jose.KeyObject>;
   coolingDown: boolean;
   fresh: boolean;
   reloading: boolean;
