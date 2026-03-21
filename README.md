@@ -1,6 +1,8 @@
 # @jwtwallet/jose
 
+[![npm version](https://img.shields.io/npm/v/@jwtwallet/jose.svg)](https://www.npmjs.com/package/@jwtwallet/jose)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/12231/badge)](https://www.bestpractices.dev/projects/12231)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/jwtwallet/jwtwallet-jose/badge)](https://securityscorecards.dev/viewer/?uri=github.com/jwtwallet/jwtwallet-jose)
 
 JWTWallet Protocol extension for [jose](https://github.com/panva/jose).
 
